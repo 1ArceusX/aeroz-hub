@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aeroz Hub | Best Luau Scripts</title>
+    <style>
+        /* Base Styles & Dark Theme */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 20px 15px;
+            line-height: 1.5;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Header & Elegant Title Animation */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        header h1 {
+            font-size: 2.6rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            position: relative;
+            display: inline-block;
+            animation: elegantGlow 3s ease-in-out infinite alternate;
+        }
+
+        /* Title Animation Keyframes */
+        @keyframes elegantGlow {
+            0% {
+                text-shadow: 0 0 10px rgba(0, 230, 118, 0.2), 0 0 20px rgba(0, 230, 118, 0.1);
+                transform: scale(1);
+            }
+            50% {
+                text-shadow: 0 0 15px rgba(0, 230, 118, 0.6), 0 0 30px rgba(0, 230, 118, 0.3);
+                letter-spacing: 4px;
+            }
+            100% {
+                text-shadow: 0 0 12px rgba(0, 230, 118, 0.3), 0 0 25px rgba(0, 230, 118, 0.15);
+                transform: scale(1.02);
+            }
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #00e676;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Script Cards List */
+        .script-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 5px;
+        }
+
+        /* Script Card */
+        .script-card {
+            background-color: #0b0b0b;
+            border: 2px solid #1b4d22; /* Dark Green Border */
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            transition: border-color 0.3s;
+        }
+
+        .script-card:focus-within, .script-card:hover {
+            border-color: #00e676; /* Bright Green on Focus/Hover */
+        }
+
+        /* Image Styling */
+        .script-image {
+            width: 100%;
+            height: auto;
+            max-height: 220px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid #1b4d22;
+        }
+
+        /* Card Content */
+        .script-info {
+            padding: 20px;
+        }
+
+        .script-title {
+            font-size: 1.4rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .script-features {
+            font-size: 0.95rem;
+            color: #aaaaaa;
+            margin-bottom: 18px;
+        }
+
+        .script-features strong {
+            color: #00e676;
+        }
+
+        /* Plain Code Display Box */
+        .code-box {
+            background-color: #050505;
+            border: 1px solid #222222;
+            padding: 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #888888;
+            overflow-x: auto;
+            white-space: nowrap;
+            margin-bottom: 12px;
+        }
+
+        /* Mobile-Friendly Copy Button */
+        .btn-copy {
+            width: 100%;
+            background-color: #121212;
+            color: #00e676;
+            border: 1px solid #00e676;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-copy:active {
+            background-color: #00e676;
+            color: #000000;
+        }
+
+        /* Discord Community Section */
+        .discord-section {
+            text-align: center;
+            margin: 50px 0 30px 0;
+            padding: 25px 20px;
+            background: linear-gradient(145deg, #0f0f12, #070708);
+            border: 1px dashed #5865F2;
+            border-radius: 14px;
+        }
+
+        .discord-p {
+            font-size: 1rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .btn-discord {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background-color: #5865F2;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3);
+            transition: transform 0.2s;
+            width: 100%;
+            max-width: 290px;
+            margin: 0 auto;
+        }
+
+        .btn-discord:active {
+            transform: scale(0.98);
+        }
+
+        /* Mini Discord Logo SVG */
+        .discord-icon {
+            width: 24px;
+            height: 24px;
+            fill: #ffffff;
+        }
+
+        /* Floating Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #00e676;
+            color: #000000;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            box-shadow: 0 5px 15px rgba(0,230,118,0.4);
+            transition: transform 0.3s ease-in-out;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <h1>Welcome To Aeroz Hub</h1>
+            <p>best luau scripts ^^</p>
+        </header>
+
+        <!-- Scripts Container -->
+        <div class="script-list">
+
+            <!-- Script 1 -->
+            <div class="script-card">
+                <img src="https://tr.rbxcdn.com/180DAY-30a62664e838df470ec079b7fc171637/768/432/Image/Webp/noFilter" alt="Flash tp" class="script-image">
+                <div class="script-info">
+                    <h2 class="script-title">1. Flash tp</h2>
+                    <p class="script-features"><strong>Features:</strong> Flash tp, Auto giant potion, align, etc.</p>
+                    <div class="code-box">loadstring(game:HttpGet("https://luapot.com/api/loadstring/43a6bde52f498d9fa4b0e0966f81e0e4"))()</div>
+                    <button class="btn-copy" onclick="copyScript('loadstring(game:HttpGet(&quot;https://luapot.com/api/loadstring/43a6bde52f498d9fa4b0e0966f81e0e4&quot;))()')">
+                        📋 Copy Script
+                    </button>
+                </div>
+            </div>
+
+            <!-- Script 2 -->
+            <div class="script-card">
+                <img src="https://tr.rbxcdn.com/180DAY-30a62664e838df470ec079b7fc171637/768/432/Image/Webp/noFilter" alt="Aimbot" class="script-image">
+                <div class="script-info">
+                    <h2 class="script-title">2. Aimbot (lasercape)</h2>
+                    <p class="script-features"><strong>Features:</strong> Aimbot, spam if stealing</p>
+                    <div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/eyeyel23/Aeroz/refs/heads/main/aimbot"))()</div>
+                    <button class="btn-copy" onclick="copyScript('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/eyeyel23/Aeroz/refs/heads/main/aimbot&quot;))()')">
+                        📋 Copy Script
+                    </button>
+                </div>
+            </div>
+
+            <!-- Script 3 -->
+            <div class="script-card">
+                <img src="https://tr.rbxcdn.com/180DAY-30a62664e838df470ec079b7fc171637/768/432/Image/Webp/noFilter" alt="Auto grab" class="script-image">
+                <div class="script-info">
+                    <h2 class="script-title">3. Auto grab</h2>
+                    <p class="script-features"><strong>Features:</strong> Only auto grab xd</p>
+                    <div class="code-box">loadstring(game:HttpGet("https://luapot.com/api/loadstring/f0dc4842d13c3dabcf04e12586e4eaf9"))()</div>
+                    <button class="btn-copy" onclick="copyScript('loadstring(game:HttpGet(&quot;https://luapot.com/api/loadstring/f0dc4842d13c3dabcf04e12586e4eaf9&quot;))()')">
+                        📋 Copy Script
+                    </button>
+                </div>
+            </div>
+
+            <!-- Script 4 -->
+            <div class="script-card">
+                <img src="https://tr.rbxcdn.com/180DAY-30a62664e838df470ec079b7fc171637/768/432/Image/Webp/noFilter" alt="Insta reset" class="script-image">
+                <div class="script-info">
+                    <h2 class="script-title">4. Insta reset</h2>
+                    <p class="script-features"><strong>Features:</strong> Insta reset, auto insta on balloon</p>
+                    <div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/eyeyel23/Aeroz/refs/heads/main/Instareset"))()</div>
+                    <button class="btn-copy" onclick="copyScript('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/eyeyel23/Aeroz/refs/heads/main/Instareset&quot;))()')">
+                        📋 Copy Script
+                    </button>
+                </div>
+            </div>
+
+            <!-- Script 5 -->
+            <div class="script-card">
+                <img src="https://tr.rbxcdn.com/180DAY-30a62664e838df470ec079b7fc171637/768/432/Image/Webp/noFilter" alt="Allow & Disallow" class="script-image">
+                <div class="script-info">
+                    <h2 class="script-title">5. Allow & Disallow</h2>
+                    <p class="script-features"><strong>Features:</strong> Allow base xd?</p>
+                    <div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/eyeyel23/Aeroz/refs/heads/main/Allow%20base"))()</div>
+                    <button class="btn-copy" onclick="copyScript('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/eyeyel23/Aeroz/refs/heads/main/Allow%20base&quot;))()')">
+                        📋 Copy Script
+                    </button>
+                </div>
+            </div>
+
+            <!-- Script 6 -->
+            <div class="script-card">
+                <img src="https://tr.rbxcdn.com/180DAY-ba714a957ce0abb25d9fbf2869bcd9ba/768/432/Image/Webp/noFilter" alt="Pop it trading" class="script-image">
+                <div class="script-info">
+                    <h2 class="script-title">6. Pop it trading</h2>
+                    <p class="script-features"><strong>Features:</strong> Auto Buy, Dupe, Crasher, Auto drop, etc.</p>
+                    <div class="code-box">loadstring(game:HttpGet("https://raw.githubusercontent.com/eyeyel23/Aeroz/refs/heads/main/pop_it_trading"))()</div>
+                    <button class="btn-copy" onclick="copyScript('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/eyeyel23/Aeroz/refs/heads/main/pop_it_trading&quot;))()')">
+                        📋 Copy Script
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Discord Section -->
+        <div class="discord-section">
+            <p class="discord-p">Want more scripts and regular updates?</p>
+            <a href="https://discord.gg/chpuemCN83" target="_blank" class="btn-discord">
+                <!-- SVG Vector Official Discord Logo -->
+                <svg class="discord-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36">
+                    <path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,53.18,6.83,77.19,77.19,0,0,0,49.88,0,105.15,105.15,0,0,0,19.44,8.07C3.66,31.58-1.86,54.65,1,77.53A105.73,105.73,0,0,0,32,96.36a74.37,74.37,0,0,0,6.72-10.93,68.6,68.6,0,0,1-10.64-5.12c.91-.67,1.81-1.37,2.65-2.1a75.22,75.22,0,0,0,72.76,0c.84.73,1.74,1.43,2.65,2.1a68.86,68.86,0,0,1-10.64,5.12,74.74,74.74,0,0,0,6.72,10.93,105.73,105.73,0,0,0,31.54-18.83C129.1,49.7,123.38,26.82,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.87,46,53.87,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.11,46,96.11,53,91,65.69,84.69,65.69Z"/>
+                </svg>
+                Join Discord Server
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="toast">Copied! ✔️</div>
+
+    <script>
+        // Copy function for mobile clipboards
+        function copyScript(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                
+                // Hide toast notification after 2.5 seconds
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2500);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+    </script>
+
+</body>
+</html>
